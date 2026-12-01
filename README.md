@@ -42,6 +42,7 @@ Wendy 自製的教學與班務小工具。首頁：index.html
 | copy-sprint.html | 限時抄寫單字 |
 | word-match.html | 單字閃卡（中英配對練習） |
 | starters.html | Starters 口說抽卡 |
+| dali-card.html | Dali Study 圖卡製作工作台 |
 | post-card.html | 貼文圖卡產生器 |
 | jixuan.html | 濟玄天書線上抽籤 |
 | classroom.html | ICS Classroom 班級積分 |

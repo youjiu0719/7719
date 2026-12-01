@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>Dali Study | 圖卡製作工作台</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --navy: #1a3a5f;
+            --navy-light: #2c5282;
+            --navy-mid: #234b78;
+            --orange: #d35400;
+            --orange-light: #e67e22;
+            --text: #2d3748;
+            --text-light: #4a5568;
+            --bg: #edf2f7;
+            --panel: #ffffff;
+            --border: #e2e8f0;
+            --green: #27ae60;
+            --green-dark: #219a52;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: var(--bg);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* ── LEFT PANEL ── */
+        .left-panel {
+            width: 380px;
+            min-width: 380px;
+            background: var(--panel);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 4px 0 20px rgba(0,0,0,0.08);
+            z-index: 10;
+        }
+
+        .panel-header {
+            background: var(--navy);
+            padding: 22px 28px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .panel-header-logo {
+            width: 36px;
+            height: 36px;
+            background: var(--orange);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px; color: white; font-weight: 900;
+        }
+        .panel-header h2 {
+            color: white;
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .panel-header span {
+            color: rgba(255,255,255,0.5);
+            font-size: 12px;
+            margin-left: auto;
+        }
+
+        .panel-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px 24px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        /* Section label */
+        .section-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+
+        /* Textarea */
+        .input-block { display: flex; flex-direction: column; }
+        textarea {
+            width: 100%;
+            height: 170px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 16px;
+            font-family: 'Noto Sans TC', sans-serif;
+            font-size: 15px;
+            color: var(--text);
+            resize: none;
+            transition: border-color 0.2s;
+            line-height: 1.7;
+            background: #fafbfc;
+        }
+        textarea:focus { outline: none; border-color: var(--navy); background: white; }
+        .textarea-hint { font-size: 11px; color: #a0aec0; margin-top: 6px; }
+
+        /* Sliders */
+        .slider-row {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .slider-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .slider-meta span:first-child { font-size: 13px; font-weight: 600; color: var(--text); }
+        .slider-badge {
+            background: var(--navy);
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 20px;
+        }
+        input[type=range] {
+            width: 100%;
+            -webkit-appearance: none;
+            height: 5px;
+            border-radius: 5px;
+            background: #e2e8f0;
+            cursor: pointer;
+            accent-color: var(--navy);
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--navy);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+        }
+
+        /* Color pickers */
+        .color-row {
+            display: flex;
+            gap: 10px;
+        }
+        .color-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .color-item label { font-size: 12px; font-weight: 600; color: var(--text-light); }
+        .color-item input[type=color] {
+            width: 100%;
+            height: 36px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            padding: 3px;
+            cursor: pointer;
+            background: white;
+        }
+
+        /* Tab text inputs */
+        .tab-inputs { display: flex; flex-direction: column; gap: 8px; }
+        .tab-input-row { display: flex; align-items: center; gap: 10px; }
+        .tab-input-row label { font-size: 12px; color: var(--text-light); min-width: 30px; }
+        .tab-input-row input[type=text] {
+            flex: 1;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            padding: 7px 12px;
+            font-family: 'Noto Sans TC', sans-serif;
+            font-size: 13px;
+            color: var(--text);
+            background: #fafbfc;
+        }
+        .tab-input-row input[type=text]:focus { outline: none; border-color: var(--navy); }
+
+        /* Divider */
+        .divider { height: 1px; background: var(--border); }
+
+        /* Footer inputs */
+        .footer-inputs { display: flex; flex-direction: column; gap: 8px; }
+        .footer-input-row { display: flex; align-items: center; gap: 10px; }
+        .footer-input-row label { font-size: 12px; color: var(--text-light); min-width: 50px; }
+        .footer-input-row input[type=text] {
+            flex: 1;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            padding: 7px 12px;
+            font-family: 'Noto Sans TC', sans-serif;
+            font-size: 13px;
+            color: var(--text);
+            background: #fafbfc;
+        }
+        .footer-input-row input[type=text]:focus { outline: none; border-color: var(--navy); }
+
+        /* Panel footer with buttons */
+        .panel-footer {
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            border-top: 1px solid var(--border);
+            background: #fafbfc;
+        }
+        .btn {
+            width: 100%;
+            padding: 13px 20px;
+            border-radius: 10px;
+            font-family: 'Noto Sans TC', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            letter-spacing: 0.5px;
+        }
+        .btn-download {
+            background: var(--green);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-download:hover { background: var(--green-dark); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(39,174,96,0.35); }
+        .btn-download:active { transform: translateY(0); }
+
+        /* ── RIGHT PREVIEW ── */
+        .right-preview {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(ellipse at center, #d4dce8 0%, #b8c4d4 100%);
+            padding: 30px;
+            position: relative;
+            overflow: auto;
+        }
+
+        /* Shadow wrapper */
+        .card-shadow-wrap {
+            filter: drop-shadow(0 25px 50px rgba(0,0,0,0.3));
+        }
+
+        /* ── CARD ── */
+        #captureArea {
+            width: 500px;
+            height: 625px;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        /* Header */
+        .post-header {
+            background: var(--navy);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding: 14px 22px 0 22px;
+            height: 68px;
+            box-sizing: border-box;
+            flex-shrink: 0;
+        }
+        .tab-group {
+            display: flex;
+            gap: 5px;
+            align-items: flex-end;
+        }
+        .post-tab {
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 8px 8px 0 0;
+            background: white;
+            color: var(--navy);
+            line-height: 1.3;
+            white-space: nowrap;
+        }
+        .post-tab-alt {
+            padding: 8px 14px;
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 8px 8px 0 0;
+            background: var(--navy-mid);
+            color: #a3bfdb;
+            line-height: 1.3;
+            white-space: nowrap;
+        }
+        .logo-container {
+            height: 46px;
+            width: 70px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-bottom: 6px;
+            flex-shrink: 0;
+        }
+        .logo-container img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+        /* Body */
+        .post-body {
+            flex: 1;
+            padding: 40px 42px;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+        #displayTitle {
+            color: var(--orange);
+            font-size: 34px;
+            font-weight: 900;
+            border-left: 9px solid var(--orange);
+            padding-left: 18px;
+            margin-bottom: 22px;
+            line-height: 1.3;
+        }
+        #displayContent {
+            font-size: 24px;
+            color: var(--text);
+            line-height: 1.75;
+            white-space: pre-wrap;
+            flex-grow: 1;
+        }
+
+        /* Footer */
+        .post-footer {
+            background: var(--navy);
+            color: white;
+            padding: 14px 22px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .footer-brand {
+            font-size: 21px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            display: block;
+            margin-bottom: 2px;
+        }
+        .footer-info {
+            font-size: 13px;
+            opacity: 0.8;
+        }
+
+        /* Scrollbar */
+        .panel-body::-webkit-scrollbar { width: 4px; }
+        .panel-body::-webkit-scrollbar-track { background: transparent; }
+        .panel-body::-webkit-scrollbar-thumb { background: #cbd5e0; border-radius: 2px; }
+    </style>
+</head>
+<body>
+
+<div class="left-panel">
+    <div class="panel-header">
+        <div class="panel-header-logo">D</div>
+        <h2>Dali Study 工作台</h2>
+        <span>v2.0</span>
+    </div>
+
+    <div class="panel-body">
+
+        <!-- Text content -->
+        <div class="input-block">
+            <div class="section-label">卡片內容</div>
+            <textarea id="inputText" oninput="liveUpdate()">澳洲教學經驗師資
+✔ 澳洲中小學教學經驗
+✔ 熟悉私校考試評分標準
+✔ 掌握高分答題技巧</textarea>
+            <div class="textarea-hint">第一行為標題，以下為內容</div>
+        </div>
+
+        <!-- Font sizes -->
+        <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="section-label">字體大小</div>
+            <div class="slider-row">
+                <div class="slider-meta">
+                    <span>標題大小</span>
+                    <span class="slider-badge" id="tVal">34px</span>
+                </div>
+                <input type="range" id="titleSize" min="18" max="72" value="34" oninput="liveUpdate()">
+            </div>
+            <div class="slider-row">
+                <div class="slider-meta">
+                    <span>內容大小</span>
+                    <span class="slider-badge" id="cVal">24px</span>
+                </div>
+                <input type="range" id="contentSize" min="13" max="52" value="24" oninput="liveUpdate()">
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Colors -->
+        <div>
+            <div class="section-label">配色</div>
+            <div class="color-row">
+                <div class="color-item">
+                    <label>主色（Header）</label>
+                    <input type="color" id="colorNavy" value="#1a3a5f" oninput="liveUpdate()">
+                </div>
+                <div class="color-item">
+                    <label>強調色（標題）</label>
+                    <input type="color" id="colorOrange" value="#d35400" oninput="liveUpdate()">
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Tabs -->
+        <div>
+            <div class="section-label">標籤文字</div>
+            <div class="tab-inputs">
+                <div class="tab-input-row">
+                    <label>主標</label>
+                    <input type="text" id="tab1" value="澳洲教育" oninput="liveUpdate()">
+                </div>
+                <div class="tab-input-row">
+                    <label>副標 1</label>
+                    <input type="text" id="tab2" value="大理遊留學" oninput="liveUpdate()">
+                </div>
+                <div class="tab-input-row">
+                    <label>副標 2</label>
+                    <input type="text" id="tab3" value="大理補教聯盟" oninput="liveUpdate()">
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Footer text -->
+        <div style="margin-bottom: 0;">
+            <div class="section-label">頁尾資訊</div>
+            <div class="footer-inputs">
+                <div class="footer-input-row">
+                    <label>品牌名稱</label>
+                    <input type="text" id="footerBrand" value="Dali Study" oninput="liveUpdate()">
+                </div>
+                <div class="footer-input-row">
+                    <label>聯絡資訊</label>
+                    <input type="text" id="footerInfo" value="Line ID: @dali.group" oninput="liveUpdate()">
+                </div>
+            </div>
+        </div>
+
+    </div><!-- end panel-body -->
+
+    <div class="panel-footer">
+        <button class="btn btn-download" onclick="btnDownload()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            下載圖片（PNG）
+        </button>
+    </div>
+</div>
+
+<div class="right-preview">
+    <div class="card-shadow-wrap">
+        <div id="captureArea">
+            <div class="post-header" id="cardHeader">
+                <div class="tab-group">
+                    <div class="post-tab" id="cardTab1">澳洲教育</div>
+                    <div class="post-tab-alt" id="cardTab2">大理遊留學</div>
+                    <div class="post-tab-alt" id="cardTab3">大理補教聯盟</div>
+                </div>
+                <div class="logo-container">
+                    <img id="logoImg" src="https://i.ibb.co/9mHDfNjy/DM.png" crossorigin="anonymous">
+                </div>
+            </div>
+            <div class="post-body">
+                <div id="displayTitle" class="post-title">澳洲教學經驗師資</div>
+                <div id="displayContent" class="post-content">✔ 澳洲中小學教學經驗
+✔ 熟悉私校考試評分標準
+✔ 掌握高分答題技巧</div>
+            </div>
+            <div class="post-footer" id="cardFooter">
+                <span class="footer-brand" id="cardFooterBrand">Dali Study</span>
+                <span class="footer-info" id="cardFooterInfo">Line ID: @dali.group</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function liveUpdate() {
+        // Text
+        const text = document.getElementById('inputText').value;
+        const lines = text.split('\n');
+        document.getElementById('displayTitle').innerText = lines[0] || '';
+        document.getElementById('displayContent').innerText = lines.slice(1).join('\n') || '';
+
+        // Font sizes
+        const tSize = document.getElementById('titleSize').value;
+        const cSize = document.getElementById('contentSize').value;
+        document.getElementById('displayTitle').style.fontSize = tSize + 'px';
+        document.getElementById('displayContent').style.fontSize = cSize + 'px';
+        document.getElementById('tVal').innerText = tSize + 'px';
+        document.getElementById('cVal').innerText = cSize + 'px';
+
+        // Colors
+        const navy = document.getElementById('colorNavy').value;
+        const orange = document.getElementById('colorOrange').value;
+        document.getElementById('cardHeader').style.background = navy;
+        document.getElementById('cardFooter').style.background = navy;
+        document.getElementById('displayTitle').style.color = orange;
+        document.getElementById('displayTitle').style.borderLeftColor = orange;
+        // tab-alt bg: slightly lighter than navy
+        document.querySelectorAll('.post-tab').forEach(el => el.style.color = navy);
+        document.querySelectorAll('.post-tab-alt').forEach(el => el.style.background = shadeColor(navy, 20));
+
+        // Tabs
+        document.getElementById('cardTab1').innerText = document.getElementById('tab1').value;
+        document.getElementById('cardTab2').innerText = document.getElementById('tab2').value;
+        document.getElementById('cardTab3').innerText = document.getElementById('tab3').value;
+
+        // Footer
+        document.getElementById('cardFooterBrand').innerText = document.getElementById('footerBrand').value;
+        document.getElementById('cardFooterInfo').innerText = document.getElementById('footerInfo').value;
+    }
+
+    function shadeColor(hex, percent) {
+        let r = parseInt(hex.slice(1,3),16);
+        let g = parseInt(hex.slice(3,5),16);
+        let b = parseInt(hex.slice(5,7),16);
+        r = Math.min(255, r + percent);
+        g = Math.min(255, g + percent);
+        b = Math.min(255, b + percent);
+        return `rgb(${r},${g},${b})`;
+    }
+
+    function btnDownload() {
+        const area = document.getElementById('captureArea');
+        const btn = document.querySelector('.btn-download');
+        btn.textContent = '產生中…';
+        btn.disabled = true;
+        html2canvas(area, { scale: 2.5, useCORS: true, backgroundColor: '#ffffff', logging: false }).then(canvas => {
+            const link = document.createElement('a');
+            link.download = 'DaliStudy_Post.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> 下載圖片（PNG）`;
+            btn.disabled = false;
+        });
+    }
+</script>
+</body>
+</html>
