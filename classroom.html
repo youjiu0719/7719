@@ -169,6 +169,36 @@ body{background:#d7c4a3;color:#3e2723}.sidebar-left{width:220px;background:#eee4
 .control-group{gap:8px}.control-panel{padding:7px;gap:5px}.btn-manage{padding:7px 5px}
 @media(max-width:1000px){.sidebar-left,.sidebar-right{width:150px;padding:10px}.board{grid-template-columns:1fr auto;gap:12px}.board-main{grid-column:1/-1;order:3;border:0;border-top:1px solid #bca98b;padding:10px 0 0}}
 @media(max-width:650px){.board{grid-template-columns:1fr}.board-timer{justify-self:start}.main-wrapper{padding:12px}}
+
+/* ===== v3：左右對調、卡片更小、時鐘放大、番茄鐘 ===== */
+.sidebar-right{order:-1;border-left:0;border-right:1px solid #bca98b}
+.sidebar-left{order:2;border-right:0;border-left:1px solid #bca98b}
+.main-content{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.card{padding:6px 6px 7px;border-radius:10px}
+.name{font-size:clamp(13px,1.1vw,16px);margin-bottom:0}
+.score-area{margin-bottom:3px;font-size:.95em}
+.score-val{font-size:clamp(20px,2vw,27px)}
+.btn-row{gap:4px;margin-top:3px}
+.btn-row button{padding:4px 0;font-size:.82em;border-radius:6px}
+.main-content.two{grid-template-columns:repeat(2,minmax(0,150px))}
+.main-content.two .card{padding:8px}.main-content.two .score-val{font-size:30px}
+.board{grid-template-columns:auto minmax(0,1fr) auto;gap:22px;padding-bottom:14px}
+.board-clock{gap:22px}
+.board-clock .analog-clock{width:188px;height:188px;border-width:4px}
+.board-clock .date-display{font-size:1.35em;margin-bottom:6px}
+.board-clock .digital-clock{font-size:3.4em;line-height:1.05}
+.big-timer-container.board-timer{width:140px;height:140px}
+.board-timer .timer-svg{width:140px;height:140px}
+.board-timer .timer-text-center{font-size:1.8em}
+.pomo-label{position:absolute;left:50%;top:66%;transform:translateX(-50%);font-size:12px;font-weight:900;white-space:nowrap;color:#3e2723}
+.pomo-panel select{width:100%;font:inherit;font-size:.85em;padding:7px 4px;border:1px solid #bca98b;border-radius:6px;background:#fff;color:#3e2723}
+.pomo-info{font-size:12px;color:#78614d;text-align:center}
+.pomo-label[hidden]{display:none}
+.sidebar-right{padding:12px 12px 6px}.sidebar-right .heading{font-size:19px;margin-bottom:2px}
+.control-group{gap:6px;padding-bottom:6px}.control-panel{padding:6px!important;gap:4px!important}.btn-manage{padding:6px 4px}
+.board-clock .analog-clock{width:172px;height:172px}.board-clock .digital-clock{font-size:3em}.board-clock .date-display{font-size:1.2em}
+@media(max-width:1250px){.board-clock .analog-clock{width:140px;height:140px}.board-clock .digital-clock{font-size:2.5em}.board-clock{gap:14px}}
+@media(max-width:1000px){.sidebar-right,.sidebar-left{order:0}.sidebar-right{order:-1}.sidebar-left{order:2}}
 #bg-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .sidebar-left,.main-wrapper,.sidebar-right{position:relative;z-index:1}
 @media print{#bg-canvas{display:none}}
@@ -216,6 +246,7 @@ body{background:#d7c4a3;color:#3e2723}.sidebar-left{width:220px;background:#eee4
             <circle id="timer-bar" class="timer-progress" cx="110" cy="110" r="100" stroke-dasharray="628"></circle>
         </svg>
         <div id="timer-display" class="timer-text-center" onclick="customTimer()">00:00</div>
+        <div id="pomo-label" class="pomo-label" hidden></div>
       </div>
     </section>
     <main id="student-grid" class="main-content"></main>
@@ -224,20 +255,6 @@ body{background:#d7c4a3;color:#3e2723}.sidebar-left{width:220px;background:#eee4
   <aside class="sidebar-right">
     <div class="heading">課堂控制</div>
     <div class="control-group">
-        <div class="control-panel">
-          <div style="display:flex; gap:3px;">
-            <button id="md-apple" class="btn-manage active" onclick="switchMode('apple')">🍎</button>
-            <button id="md-money" class="btn-manage" onclick="switchMode('money')">💰</button>
-          </div>
-        </div>
-
-        <div class="control-panel">
-            <div style="display:flex; gap:3px;">
-                <button id="cls-Chinese" class="btn-manage" onclick="switchClass('Chinese')">中文</button>
-                <button id="cls-ICS" class="btn-manage active" onclick="switchClass('ICS')">英文</button>
-            </div>
-        </div>
-
         <div class="control-panel" style="background:rgba(0,0,0,0.1)">
             <div style="display:flex; gap:3px;">
                 <button id="timer-start" class="btn-manage" style="background:var(--plus-green); color:white;" onclick="toggleTimer()">GO</button>
@@ -257,6 +274,36 @@ body{background:#d7c4a3;color:#3e2723}.sidebar-left{width:220px;background:#eee4
               <button class="btn-manage" onclick="exportData()" style="font-size:0.7em">💾 備份</button>
               <button class="btn-manage" onclick="importData()" style="font-size:0.7em">📂 還原</button>
           </div>
+        </div>
+
+        <div class="control-panel pomo-panel">
+          <div class="subheading">🍅 番茄鐘</div>
+          <select id="pomo-preset" aria-label="番茄鐘時間">
+            <option value="25,5">專注 25 ／ 休息 5</option>
+            <option value="15,3">專注 15 ／ 休息 3</option>
+            <option value="40,10">專注 40 ／ 休息 10</option>
+            <option value="50,10">專注 50 ／ 休息 10</option>
+            <option value="1,1">測試 1 ／ 1</option>
+          </select>
+          <div style="display:flex; gap:3px;">
+            <button id="pomo-btn" class="btn-manage" style="background:var(--minus-red);color:white" onclick="togglePomo()">🍅 開始</button>
+            <button class="btn-manage" onclick="skipPomo()" title="跳到下一階段">⏭</button>
+          </div>
+          <div id="pomo-info" class="pomo-info">每 4 輪長休息</div>
+        </div>
+
+        <div class="control-panel">
+          <div style="display:flex; gap:3px;">
+            <button id="md-apple" class="btn-manage active" onclick="switchMode('apple')">🍎</button>
+            <button id="md-money" class="btn-manage" onclick="switchMode('money')">💰</button>
+          </div>
+        </div>
+
+        <div class="control-panel">
+            <div style="display:flex; gap:3px;">
+                <button id="cls-Chinese" class="btn-manage" onclick="switchClass('Chinese')">中文</button>
+                <button id="cls-ICS" class="btn-manage active" onclick="switchClass('ICS')">英文</button>
+            </div>
         </div>
     </div>
   </aside>
@@ -414,13 +461,13 @@ body{background:#d7c4a3;color:#3e2723}.sidebar-left{width:220px;background:#eee4
                     timerId = null; 
                     btn.innerText = "GO"; 
                     soundAlarm(); 
-                    notify("時間到！"); document.getElementById("timer-display").classList.add("timer-done");
+                    notify("時間到！"); document.getElementById("timer-display").classList.add("timer-done"); if(pomo.on) setTimeout(nextPomo,1800);
                 } 
             }, 1000); 
         } 
     }
 
-    function resetTimer() { clearInterval(timerId); timerId = null; timeLeft = 0; totalStartTime = 0; updateTimerDisplay(); document.getElementById('timer-start').innerText = "GO"; }
+    function resetTimer() { if(pomo.on) stopPomo(true); clearInterval(timerId); timerId = null; timeLeft = 0; totalStartTime = 0; updateTimerDisplay(); document.getElementById('timer-start').innerText = "GO"; }
     function addTime(s) { initAudio(); timeLeft += s; totalStartTime = Math.max(totalStartTime, timeLeft); updateTimerDisplay(); }
     function updateTimerDisplay() {
         document.getElementById("timer-display").classList.remove("timer-done"); 
@@ -430,6 +477,46 @@ body{background:#d7c4a3;color:#3e2723}.sidebar-left{width:220px;background:#eee4
         bar.style.strokeDashoffset = offset;
     }
     function customTimer() { initAudio(); const m = prompt("分鐘？", "1"); if(m && Number.isFinite(Number(m)) && Number(m)>0) { resetTimer(); timeLeft = Math.max(1,Math.round(Number(m)*60)); totalStartTime = timeLeft; updateTimerDisplay(); } }
+
+
+// ===== 番茄鐘：專注 / 休息自動輪替（4 輪後長休息 = 休息 x3） =====
+const pomo={on:false,phase:'focus',round:1,focus:25,brk:5};
+function pomoTotal(){return pomo.phase==='focus'?pomo.focus*60:pomo.phase==='break'?pomo.brk*60:pomo.brk*180;}
+function pomoShow(){
+  const lab=document.getElementById('pomo-label'),info=document.getElementById('pomo-info'),btn=document.getElementById('pomo-btn'),bar=document.getElementById('timer-bar');
+  lab.hidden=!pomo.on;btn.textContent=pomo.on?'■ 停止':'🍅 開始';
+  bar.style.stroke=pomo.on&&pomo.phase!=='focus'?'#5b8aa6':'';
+  if(pomo.on){
+    const name=pomo.phase==='focus'?'專注':pomo.phase==='break'?'休息':'長休息';
+    lab.textContent='🍅 '+name+' · '+pomo.round+'/4';
+    info.textContent=pomo.phase==='focus'?'第 '+pomo.round+' 輪專注中':'休息一下，放鬆眼睛';
+  }else info.textContent='每 4 輪長休息';
+}
+function pomoRun(){
+  clearInterval(timerId);timerId=null;
+  timeLeft=pomoTotal();totalStartTime=timeLeft;updateTimerDisplay();pomoShow();toggleTimer();
+}
+function togglePomo(){
+  initAudio();
+  if(pomo.on){stopPomo(false);return;}
+  const [f,b]=document.getElementById('pomo-preset').value.split(',').map(Number);
+  Object.assign(pomo,{on:true,phase:'focus',round:1,focus:f,brk:b});pomoRun();
+}
+function stopPomo(silent){
+  pomo.on=false;pomoShow();
+  if(!silent){clearInterval(timerId);timerId=null;timeLeft=0;totalStartTime=0;updateTimerDisplay();document.getElementById('timer-start').innerText='GO';}
+}
+function nextPomo(){
+  if(!pomo.on)return;
+  if(pomo.phase==='focus'){
+    if(pomo.round>=4){pomo.phase='long';}else pomo.phase='break';
+    notify(pomo.phase==='long'?'完成 4 輪！長休息':'專注完成，休息一下');
+  }else{
+    pomo.round=pomo.phase==='long'?1:pomo.round+1;pomo.phase='focus';notify('開始第 '+pomo.round+' 輪專注');
+  }
+  pomoRun();
+}
+function skipPomo(){if(pomo.on)nextPomo();else notify('請先開始番茄鐘');}
 
     function save() { localStorage.setItem(KEY, JSON.stringify(studentsData)); }
     function switchClass(cls) { currentClass = cls; picked=-1; document.querySelectorAll('[id^="cls-"]').forEach(b => b.classList.toggle('active', b.id === 'cls-'+cls)); render(); }
