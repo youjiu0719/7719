@@ -199,6 +199,28 @@ body{background:#d7c4a3;color:#3e2723}.sidebar-left{width:220px;background:#eee4
 .board-clock .analog-clock{width:172px;height:172px}.board-clock .digital-clock{font-size:3em}.board-clock .date-display{font-size:1.2em}
 @media(max-width:1250px){.board-clock .analog-clock{width:140px;height:140px}.board-clock .digital-clock{font-size:2.5em}.board-clock{gap:14px}}
 @media(max-width:1000px){.sidebar-right,.sidebar-left{order:0}.sidebar-right{order:-1}.sidebar-left{order:2}}
+
+/* ===== v4：第二列放每日一句、今日課表 ===== */
+.board{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"clock sched timer" "main main main";row-gap:12px}
+.board-clock{grid-area:clock}.board-sched{grid-area:sched}.board-timer{grid-area:timer}
+.board-main{grid-area:main;border:0;border-top:1px solid #bca98b;padding:10px 4px 0}
+.daily-en{font-size:clamp(20px,2.1vw,30px);line-height:1.35}.daily-zh{font-size:clamp(15px,1.5vw,21px)}
+.daily-body{max-height:none}
+.board-sched{min-width:0;border-left:1px solid #bca98b;padding:0 0 0 18px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.sched-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.sched-title{font-size:13px;font-weight:800;letter-spacing:.5px;color:#78614d}
+.sched-edit{background:none;border:0;color:#78614d;font:inherit;font-size:12px;font-weight:700;cursor:pointer;padding:2px 6px;border-radius:5px}.sched-edit:hover{background:#eee4d4}
+.sched-list{list-style:none;margin:0;padding:0;max-height:112px;overflow:auto}
+.sched-list li{display:flex;align-items:baseline;gap:10px;padding:3px 0;border-bottom:1px dotted #bca98b;font-variant-numeric:tabular-nums}
+.sched-list .st{font-weight:900;font-size:15px;min-width:106px}
+.sched-list .nm{flex:1;font-weight:700;font-size:14px;min-width:0;overflow-wrap:anywhere}
+.sched-list .cd{font-size:12px;font-weight:800;color:#78614d;white-space:nowrap}
+.sched-list li.now{background:#e3ecd9;border-radius:6px;padding-inline:6px}.sched-list li.now .cd{color:#3d5837}
+.sched-list li.next .cd{color:#a64b45}
+.sched-list li.done{opacity:.45}
+.sched-empty{color:#78614d;font-size:15px;padding:6px 0}
+@media(max-width:1000px){.board{grid-template-areas:"clock timer" "sched sched" "main main"}.board-sched{border-left:0;border-top:1px solid #bca98b;padding:10px 0 0}}
+.sidebar-right .control-group{gap:4px}.sidebar-right .btn-manage{padding:5px 4px;font-size:.82em}.sidebar-right .subheading{margin:0}
 #bg-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .sidebar-left,.main-wrapper,.sidebar-right{position:relative;z-index:1}
 @media print{#bg-canvas{display:none}}
@@ -212,7 +234,7 @@ body{background:#d7c4a3;color:#3e2723}.sidebar-left{width:220px;background:#eee4
     <div id="total-amount" style="padding: 8px; background: var(--retro-brown); color: white; border-radius: 6px; text-align: center; font-weight: 900;">🍎 0</div>
   </aside>
 
-  <div class="main-wrapper"><div class="toolbar"><div><div class="heading" id="class-title">英文班 ICS</div></div><button class="btn-manage" style="width:auto" onclick="fullScreen()">⛶ 全螢幕</button></div>
+  <div class="main-wrapper"><div class="toolbar"><div><div class="heading" id="class-title">英文班 ICS</div></div></div>
     <section class="board">
       <div class="board-clock">
         <div class="analog-clock">
@@ -225,6 +247,18 @@ body{background:#d7c4a3;color:#3e2723}.sidebar-left{width:220px;background:#eee4
           <div id="display-date" class="date-display">Wednesday<br>March 18, 2026</div>
           <div id="display-time" class="digital-clock">00:00:00</div>
         </div>
+      </div>
+      <div class="board-sched" id="sched">
+        <div class="sched-head"><span class="sched-title">今日課表</span><button class="sched-edit" onclick="openSched()" title="編輯課表">編輯</button></div>
+        <ul id="sched-list" class="sched-list"></ul>
+      </div>
+      <div class="board-timer big-timer-container">
+        <svg class="timer-svg" viewBox="0 0 220 220">
+            <circle class="timer-bg" cx="110" cy="110" r="100"></circle>
+            <circle id="timer-bar" class="timer-progress" cx="110" cy="110" r="100" stroke-dasharray="628"></circle>
+        </svg>
+        <div id="timer-display" class="timer-text-center" onclick="customTimer()">00:00</div>
+        <div id="pomo-label" class="pomo-label" hidden></div>
       </div>
       <div class="board-main">
         <div class="board-tabs">
@@ -240,14 +274,6 @@ body{background:#d7c4a3;color:#3e2723}.sidebar-left{width:220px;background:#eee4
           <div class="daily-foot"><div class="daily-note">點活動可編輯或刪除</div><div class="daily-actions"><button id="ev-clear" onclick="clearPastEvents()" hidden></button><button onclick="openEvent(-1)">＋新增活動</button></div></div>
         </section>
       </div>
-      <div class="board-timer big-timer-container">
-        <svg class="timer-svg" viewBox="0 0 220 220">
-            <circle class="timer-bg" cx="110" cy="110" r="100"></circle>
-            <circle id="timer-bar" class="timer-progress" cx="110" cy="110" r="100" stroke-dasharray="628"></circle>
-        </svg>
-        <div id="timer-display" class="timer-text-center" onclick="customTimer()">00:00</div>
-        <div id="pomo-label" class="pomo-label" hidden></div>
-      </div>
     </section>
     <main id="student-grid" class="main-content"></main>
   </div>
@@ -255,6 +281,7 @@ body{background:#d7c4a3;color:#3e2723}.sidebar-left{width:220px;background:#eee4
   <aside class="sidebar-right">
     <div class="heading">課堂控制</div>
     <div class="control-group">
+        <div class="control-panel"><button class="btn-manage" onclick="fullScreen()">⛶ 全螢幕</button></div>
         <div class="control-panel" style="background:rgba(0,0,0,0.1)">
             <div style="display:flex; gap:3px;">
                 <button id="timer-start" class="btn-manage" style="background:var(--plus-green); color:white;" onclick="toggleTimer()">GO</button>
@@ -308,7 +335,7 @@ body{background:#d7c4a3;color:#3e2723}.sidebar-left{width:220px;background:#eee4
     </div>
   </aside>
 
-  <dialog class="daily-editor" id="daily-editor"><form method="dialog"><h3>編輯 LiveABC 每日一句</h3><label for="daily-input-en">英文</label><textarea id="daily-input-en" rows="3" placeholder="貼上官網英文句子"></textarea><label for="daily-input-zh">中文</label><textarea id="daily-input-zh" rows="2" placeholder="貼上中文翻譯"></textarea><div class="daily-actions"><button type="button" onclick="saveDaily()">儲存</button><button value="cancel">取消</button></div></form></dialog><dialog class="daily-editor" id="event-editor"><form method="dialog"><h3 id="event-editor-title">新增活動</h3><label for="ev-date">日期</label><input id="ev-date" type="date"><label for="ev-title">活動名稱</label><input id="ev-title" type="text" maxlength="60" placeholder="例如：聖誕派對"><label for="ev-note">時間／地點（選填）</label><input id="ev-note" type="text" maxlength="60"><div class="daily-actions"><button type="button" onclick="saveEvent()">儲存</button><button type="button" id="ev-del" onclick="deleteEvent()">刪除</button><button value="cancel">取消</button></div></form></dialog><div class="toast" id="toast" role="status"></div><script>
+  <dialog class="daily-editor" id="sched-editor"><form method="dialog"><h3>編輯課表</h3><p class="muted" style="font-size:13px;margin:4px 0">每行一堂課：星期 開始-結束 課名（課名可省略）<br>星期用 MON TUE WED THU FRI SAT SUN，時間可寫 1730 或 17:30</p><textarea id="sched-input" rows="10" style="font-family:monospace"></textarea><div class="daily-actions"><button type="button" onclick="saveSched()">儲存</button><button type="button" onclick="resetSched()">還原預設</button><button value="cancel">取消</button></div></form></dialog><dialog class="daily-editor" id="daily-editor"><form method="dialog"><h3>編輯 LiveABC 每日一句</h3><label for="daily-input-en">英文</label><textarea id="daily-input-en" rows="3" placeholder="貼上官網英文句子"></textarea><label for="daily-input-zh">中文</label><textarea id="daily-input-zh" rows="2" placeholder="貼上中文翻譯"></textarea><div class="daily-actions"><button type="button" onclick="saveDaily()">儲存</button><button value="cancel">取消</button></div></form></dialog><dialog class="daily-editor" id="event-editor"><form method="dialog"><h3 id="event-editor-title">新增活動</h3><label for="ev-date">日期</label><input id="ev-date" type="date"><label for="ev-title">活動名稱</label><input id="ev-title" type="text" maxlength="60" placeholder="例如：聖誕派對"><label for="ev-note">時間／地點（選填）</label><input id="ev-note" type="text" maxlength="60"><div class="daily-actions"><button type="button" onclick="saveEvent()">儲存</button><button type="button" id="ev-del" onclick="deleteEvent()">刪除</button><button value="cancel">取消</button></div></form></dialog><div class="toast" id="toast" role="status"></div><script>
     const initialNames = {
       'Chinese': ['Yenyen', 'Allen'],
       'ICS': ['Yenyen', 'Allen', 'Ivy', 'Coco', 'Angela', 'Eddie', 'Jasper', 'Ian']
@@ -385,6 +412,7 @@ body{background:#d7c4a3;color:#3e2723}.sidebar-left{width:220px;background:#eee4
     }
 
     function updateClocks() {
+      try{renderSched();}catch(e){}
       const now = new Date();
       const s = now.getSeconds(), m = now.getMinutes(), h = now.getHours();
       document.getElementById('sec').style.transform = `translateX(-50%) rotate(${s*6}deg)`;
@@ -517,6 +545,45 @@ function nextPomo(){
   pomoRun();
 }
 function skipPomo(){if(pomo.on)nextPomo();else notify('請先開始番茄鐘');}
+
+
+// ===== 今日課表 + 小倒數 =====
+const SCHED_KEY='ICS_SCHEDULE_V1',DAYS=['SUN','MON','TUE','WED','THU','FRI','SAT'];
+const SCHED_DEFAULT=`MON 17:00-18:00
+TUE 18:00-19:00
+WED 13:30-14:30
+WED 15:30-16:30 Hom 田園課
+WED 16:30-17:30 日文課
+THU 18:00-19:00
+FRI 15:30-17:00`;
+let schedText=SCHED_DEFAULT;try{schedText=localStorage.getItem(SCHED_KEY)||SCHED_DEFAULT;}catch(e){}
+function parseSched(txt){
+  const out=[];
+  for(const line of txt.split('\n')){
+    const m=line.trim().match(/^([A-Za-z]{3})\s+(\d{1,2}):?(\d{2})\s*[-–~]\s*(\d{1,2}):?(\d{2})\s*(.*)$/);
+    if(!m)continue;const d=DAYS.indexOf(m[1].toUpperCase());if(d<0)continue;
+    out.push({d,s:+m[2]*60+ +m[3],e:+m[4]*60+ +m[5],name:m[6].trim(),st:`${m[2].padStart(2,'0')}:${m[3]}–${m[4].padStart(2,'0')}:${m[5]}`});
+  }
+  return out.sort((a,b)=>a.d-b.d||a.s-b.s);
+}
+function fmtCd(sec){const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return h?`${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`:`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;}
+function renderSched(){
+  const ul=document.getElementById('sched-list');if(!ul)return;
+  const now=new Date(),nowS=now.getHours()*3600+now.getMinutes()*60+now.getSeconds();
+  const list=parseSched(schedText).filter(x=>x.d===now.getDay());
+  if(!list.length){ul.innerHTML='<li class="sched-empty" style="border:0">今天沒有課 🎉</li>';return;}
+  let nextMarked=false;
+  ul.innerHTML=list.map(x=>{
+    let cls='',cd='';
+    if(nowS>=x.e*60){cls='done';cd='已結束';}
+    else if(nowS>=x.s*60){cls='now';cd='上課中 剩 '+fmtCd(x.e*60-nowS);}
+    else{cd='還有 '+fmtCd(x.s*60-nowS);if(!nextMarked){cls='next';nextMarked=true;}}
+    return `<li class="${cls}"><span class="st">${x.st}</span><span class="nm">${safe(x.name)}</span><span class="cd">${cd}</span></li>`;
+  }).join('');
+}
+function openSched(){document.getElementById('sched-input').value=schedText;document.getElementById('sched-editor').showModal();}
+function saveSched(){const v=document.getElementById('sched-input').value;if(!parseSched(v).length&&v.trim())return notify('格式看不懂，範例：WED 15:30-16:30 日文課');schedText=v;try{localStorage.setItem(SCHED_KEY,v);}catch(e){}document.getElementById('sched-editor').close();renderSched();notify('課表已儲存');}
+function resetSched(){document.getElementById('sched-input').value=SCHED_DEFAULT;}
 
     function save() { localStorage.setItem(KEY, JSON.stringify(studentsData)); }
     function switchClass(cls) { currentClass = cls; picked=-1; document.querySelectorAll('[id^="cls-"]').forEach(b => b.classList.toggle('active', b.id === 'cls-'+cls)); render(); }
