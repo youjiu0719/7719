@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ICS Classroom | 班級積分</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&family=Lexend:wght@500;700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <title>ICS International Class | 國際雙語班</title>
   <style>
     :root {
-      --retro-brown: #3e2723;
-      --retro-paper: #f9f7f2;
+      --retro-brown: #1a3a5f;
+      --retro-paper: #ffffff;
       --retro-shadow: rgba(0, 0, 0, 0.25);
       --plus-green: #2d7a32;
       --plus-border: #1b4d1f;
@@ -18,8 +19,8 @@
     }
 
     body {
-      background: #d7c4a3;
-      font-family: "Microsoft JhengHei", sans-serif;
+      background: #f2f6fb;
+      font-family:"Inter","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
       margin: 0; padding: 0; color: var(--retro-brown);
       height: 100vh; width: 100vw; display: flex; overflow: hidden;
     }
@@ -31,7 +32,7 @@
     }
 
     .date-display { font-size: 0.85em; font-weight: 900; text-align: center; margin-bottom: 5px; line-height: 1.2; }
-    .digital-clock { text-align: center; font-family: 'Courier New', monospace; font-size: 1.4em; font-weight: 900; background: var(--retro-brown); color: #76ff03; padding: 6px 4px; border-radius: 6px; margin-bottom: 5px; }
+    .digital-clock { text-align: center; font-family:'Lexend','Courier New',monospace; font-size: 1.4em; font-weight: 900; background: var(--retro-brown); color: #76ff03; padding: 6px 4px; border-radius: 6px; margin-bottom: 5px; }
 
     .analog-clock { 
       width: 170px; height: 170px; background: white; border: 3px solid var(--retro-brown); 
@@ -62,7 +63,7 @@
     }
     .timer-text-center {
         position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-        font-family: 'Courier New', monospace; font-size: 3.2em; font-weight: 900; cursor: pointer;
+        font-family:'Lexend','Courier New',monospace; font-size: 3.2em; font-weight: 900; cursor: pointer;
     }
 
     .main-content {
@@ -114,10 +115,10 @@
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-thumb { background: var(--retro-brown); border-radius: 10px; }
   
-:root{--retro-brown:#3e2723;--retro-paper:#f9f7f2;--plus-green:#54704b;--plus-border:#3d5837;--minus-red:#a64b45;--retro-shadow:transparent}
-body{background:#d7c4a3;color:#3e2723}.sidebar-left{width:220px;background:#eee4d4;border:0;border-right:1px solid #bca98b;padding:18px;gap:8px}.sidebar-right{width:210px;background:#eee4d4;border:0;border-left:1px solid #bca98b;padding:16px}.spacer-top{height:0}.control-group{gap:12px;padding-bottom:12px}.control-panel{background:#eee4d4!important;padding:9px;gap:7px}.btn-manage{border:1px solid #bca98b;box-shadow:none;padding:10px 5px;color:#3e2723}.btn-manage.active{background:#3e2723;color:white}.main-wrapper{padding:22px;box-sizing:border-box}.main-content{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:8px 0 20px}.card{background:#f9f7f2;border:1px solid #bca98b;box-shadow:0 3px 12px #3e27230b;padding:16px 12px;border-radius:16px}.name{font-size:clamp(18px,2vw,28px);margin-bottom:10px;overflow-wrap:anywhere}.score-val{font-size:clamp(32px,4vw,54px);font-variant-numeric:tabular-nums}.score-area{font-size:1.2em;margin-bottom:10px}.btn-row{gap:6px;margin-top:6px}.btn-row button{border:0;box-shadow:none;font-size:1.05em;padding:10px 0;border-radius:8px}.btn-minus{background:#f6e7df}.rank-section{border-top:1px solid #bca98b}.rank-item{background:#eee4d4;padding:10px 8px;font-size:1em;border-radius:8px}.analog-clock{width:140px;height:140px;border:2px solid #3e2723}.big-timer-container{margin:0 auto 12px;width:180px;height:180px}.timer-svg{width:180px;height:180px}.timer-text-center{font-size:2.8em}.timer-bg{stroke:#bca98b}.heading{font-weight:900;font-size:22px;margin:0 0 8px}.subheading{font-size:12px;font-weight:800;color:#78614d;letter-spacing:1px;margin:8px 0}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#3e2723;color:#fff;padding:12px 24px;border-radius:12px;z-index:20;display:none;font-weight:bold}.picked{outline:3px solid #b88642;background:#fff1d5}.timer-done{color:#a64b45;animation:pulse .7s alternate infinite}@keyframes pulse{to{opacity:.45}}.timer-done{animation-iteration-count:8}.main-content.two{grid-template-columns:repeat(2,minmax(0,1fr))}.main-content.two .card{padding:24px}.main-content.two .score-val{font-size:64px}button:focus-visible{outline:3px solid #b88642;outline-offset:2px}@media(max-width:1000px){.sidebar-left{width:155px;padding:10px}.sidebar-right{width:155px;padding:10px}.main-wrapper{padding:12px}.main-content{grid-template-columns:repeat(2,minmax(0,1fr))}.analog-clock{width:115px;height:115px}}@media(max-width:650px){body{height:auto;min-height:100vh;overflow:auto;flex-wrap:wrap}.sidebar-left{width:100%;height:auto;order:2}.analog-clock{display:none}.main-wrapper{width:100%;flex:auto;height:auto;order:0}.sidebar-right{width:100%;height:auto;order:1}.control-group{display:grid;grid-template-columns:1fr 1fr}.main-content{overflow:visible}.rank-section{max-height:200px}}
+:root{--retro-brown:#1a3a5f;--retro-paper:#ffffff;--plus-green:#1f8a70;--plus-border:#176b55;--minus-red:#c0504d;--retro-shadow:transparent}
+body{background:#f2f6fb;color:#1a3a5f}.sidebar-left{width:220px;background:#e9f0f8;border:0;border-right:1px solid #c9d4e2;padding:18px;gap:8px}.sidebar-right{width:210px;background:#e9f0f8;border:0;border-left:1px solid #c9d4e2;padding:16px}.spacer-top{height:0}.control-group{gap:12px;padding-bottom:12px}.control-panel{background:#e9f0f8!important;padding:9px;gap:7px}.btn-manage{border:1px solid #c9d4e2;box-shadow:none;padding:10px 5px;color:#1a3a5f}.btn-manage.active{background:#1a3a5f;color:white}.main-wrapper{padding:22px;box-sizing:border-box}.main-content{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:8px 0 20px}.card{background:#ffffff;border:1px solid #c9d4e2;box-shadow:0 3px 12px #1a3a5f0b;padding:16px 12px;border-radius:16px}.name{font-size:clamp(18px,2vw,28px);margin-bottom:10px;overflow-wrap:anywhere}.score-val{font-size:clamp(32px,4vw,54px);font-variant-numeric:tabular-nums}.score-area{font-size:1.2em;margin-bottom:10px}.btn-row{gap:6px;margin-top:6px}.btn-row button{border:0;box-shadow:none;font-size:1.05em;padding:10px 0;border-radius:8px}.btn-minus{background:#fdecea}.rank-section{border-top:1px solid #c9d4e2}.rank-item{background:#e9f0f8;padding:10px 8px;font-size:1em;border-radius:8px}.analog-clock{width:140px;height:140px;border:2px solid #1a3a5f}.big-timer-container{margin:0 auto 12px;width:180px;height:180px}.timer-svg{width:180px;height:180px}.timer-text-center{font-size:2.8em}.timer-bg{stroke:#c9d4e2}.heading{font-weight:900;font-size:22px;margin:0 0 8px}.subheading{font-size:12px;font-weight:800;color:#5c7390;letter-spacing:1px;margin:8px 0}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1a3a5f;color:#fff;padding:12px 24px;border-radius:12px;z-index:20;display:none;font-weight:bold}.picked{outline:3px solid #b88642;background:#fff1d5}.timer-done{color:#c0504d;animation:pulse .7s alternate infinite}@keyframes pulse{to{opacity:.45}}.timer-done{animation-iteration-count:8}.main-content.two{grid-template-columns:repeat(2,minmax(0,1fr))}.main-content.two .card{padding:24px}.main-content.two .score-val{font-size:64px}button:focus-visible{outline:3px solid #b88642;outline-offset:2px}@media(max-width:1000px){.sidebar-left{width:155px;padding:10px}.sidebar-right{width:155px;padding:10px}.main-wrapper{padding:12px}.main-content{grid-template-columns:repeat(2,minmax(0,1fr))}.analog-clock{width:115px;height:115px}}@media(max-width:650px){body{height:auto;min-height:100vh;overflow:auto;flex-wrap:wrap}.sidebar-left{width:100%;height:auto;order:2}.analog-clock{display:none}.main-wrapper{width:100%;flex:auto;height:auto;order:0}.sidebar-right{width:100%;height:auto;order:1}.control-group{display:grid;grid-template-columns:1fr 1fr}.main-content{overflow:visible}.rank-section{max-height:200px}}
 
-.daily{background:#f9f7f2;border:1px solid #bca98b;border-radius:12px;padding:12px 16px;margin:0 0 10px;flex-shrink:0;box-shadow:0 2px 5px #3e272315}.daily-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.daily-title{font-weight:900;letter-spacing:.5px}.daily-actions{display:flex;gap:6px;flex-wrap:wrap}.daily-actions button,.daily-actions a{border:1px solid #bca98b;border-radius:6px;padding:5px 9px;background:#eee4d4;color:#3e2723;font:inherit;font-size:12px;font-weight:bold;text-decoration:none;cursor:pointer}.daily-en{font-size:clamp(17px,2vw,25px);font-weight:800;line-height:1.4;margin:7px 0 3px;white-space:pre-wrap;overflow-wrap:anywhere}.daily-zh{font-size:clamp(14px,1.4vw,19px);color:#78614d;white-space:pre-wrap;overflow-wrap:anywhere}.daily-note{font-size:11px;color:#78614d;margin-top:5px}.daily-editor{max-width:min(600px,90vw);width:90%;border:1px solid #bca98b;border-radius:12px;background:#f9f7f2;color:#3e2723;padding:20px}.daily-editor textarea{width:100%;box-sizing:border-box;font:inherit;padding:8px;margin:6px 0 12px;resize:vertical;border:1px solid #bca98b;border-radius:6px}.daily-editor::backdrop{background:#3e272366}.daily-body{max-height:145px;overflow:auto}.daily[hidden]{display:none}.digital-clock{color:#f4e6c7}
+.daily{background:#ffffff;border:1px solid #c9d4e2;border-radius:12px;padding:12px 16px;margin:0 0 10px;flex-shrink:0;box-shadow:0 2px 5px #1a3a5f15}.daily-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.daily-title{font-weight:900;letter-spacing:.5px}.daily-actions{display:flex;gap:6px;flex-wrap:wrap}.daily-actions button,.daily-actions a{border:1px solid #c9d4e2;border-radius:6px;padding:5px 9px;background:#e9f0f8;color:#1a3a5f;font:inherit;font-size:12px;font-weight:bold;text-decoration:none;cursor:pointer}.daily-en{font-size:clamp(17px,2vw,25px);font-weight:800;line-height:1.4;margin:7px 0 3px;white-space:pre-wrap;overflow-wrap:anywhere}.daily-zh{font-size:clamp(14px,1.4vw,19px);color:#5c7390;white-space:pre-wrap;overflow-wrap:anywhere}.daily-note{font-size:11px;color:#5c7390;margin-top:5px}.daily-editor{max-width:min(600px,90vw);width:90%;border:1px solid #c9d4e2;border-radius:12px;background:#ffffff;color:#1a3a5f;padding:20px}.daily-editor textarea{width:100%;box-sizing:border-box;font:inherit;padding:8px;margin:6px 0 12px;resize:vertical;border:1px solid #c9d4e2;border-radius:6px}.daily-editor::backdrop{background:#1a3a5f66}.daily-body{max-height:145px;overflow:auto}.daily[hidden]{display:none}.digital-clock{color:#e9f0f8}
 
 /* ===== v2 版面：公告欄式、卡片縮小 ===== */
 .sidebar-left{width:200px;padding:14px;gap:6px}
@@ -125,34 +126,34 @@ body{background:#d7c4a3;color:#3e2723}.sidebar-left{width:220px;background:#eee4
 .main-wrapper{padding:14px 18px;min-width:0}
 .toolbar{margin-bottom:4px}.toolbar .heading{margin:0;font-size:20px}
 .rank-section{margin-top:4px}.rank-item{padding:6px 8px;font-size:.95em}
-.board{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:4px 0 12px;margin-bottom:10px;border-bottom:1px dashed #bca98b;flex-shrink:0}
+.board{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:4px 0 12px;margin-bottom:10px;border-bottom:1px dashed #c9d4e2;flex-shrink:0}
 .board-clock{display:flex;align-items:center;gap:14px}
 .board-clock .analog-clock{width:112px;height:112px;margin:0;border-width:3px}
-.board-clock .date-display{text-align:left;font-size:.95em;margin:0 0 4px;color:#78614d}
-.board-clock .digital-clock{background:none;color:#3e2723;padding:0;margin:0;font-size:1.95em;text-align:left;letter-spacing:0}
-.board-main{min-width:0;border-left:1px solid #bca98b;border-right:1px solid #bca98b;padding:0 16px}
+.board-clock .date-display{text-align:left;font-size:.95em;margin:0 0 4px;color:#5c7390}
+.board-clock .digital-clock{background:none;color:#1a3a5f;padding:0;margin:0;font-size:1.95em;text-align:left;letter-spacing:0}
+.board-main{min-width:0;border-left:1px solid #c9d4e2;border-right:1px solid #c9d4e2;padding:0 16px}
 .board-tabs{display:flex;gap:16px;margin-bottom:2px}
-.tab{background:none;border:0;border-bottom:2px solid transparent;font:inherit;font-size:13px;font-weight:800;color:#78614d;padding:2px 1px;cursor:pointer;letter-spacing:.5px}
-.tab.active{color:#3e2723;border-bottom-color:#3e2723}
+.tab{background:none;border:0;border-bottom:2px solid transparent;font:inherit;font-size:13px;font-weight:800;color:#5c7390;padding:2px 1px;cursor:pointer;letter-spacing:.5px}
+.tab.active{color:#1a3a5f;border-bottom-color:#1a3a5f}
 .daily{background:none;border:0;box-shadow:none;border-radius:0;padding:0;margin:0}
 .daily-body{max-height:130px;overflow:auto}
 .daily-en{font-size:clamp(16px,1.5vw,21px);line-height:1.35;margin:6px 0 2px}
 .daily-zh{font-size:clamp(13px,1.2vw,17px)}
 .daily-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px}
 .daily-note{margin:0;flex:1 1 180px}
-.daily-actions button,.daily-actions a{background:transparent;border-color:transparent;color:#78614d;padding:3px 7px}
-.daily-actions button:hover,.daily-actions a:hover{border-color:#bca98b;background:#eee4d4}
+.daily-actions button,.daily-actions a{background:transparent;border-color:transparent;color:#5c7390;padding:3px 7px}
+.daily-actions button:hover,.daily-actions a:hover{border-color:#c9d4e2;background:#e9f0f8}
 .daily-actions button:disabled{opacity:.5}
 .events[hidden]{display:none}
 .ev-list{list-style:none;margin:6px 0 0;padding:0;max-height:130px;overflow:auto}
-.ev{display:flex;align-items:baseline;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px dotted #bca98b;padding:4px 2px;font:inherit;color:#3e2723;cursor:pointer}
-.ev:hover{background:#eee4d4}
+.ev{display:flex;align-items:baseline;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px dotted #c9d4e2;padding:4px 2px;font:inherit;color:#1a3a5f;cursor:pointer}
+.ev:hover{background:#e9f0f8}
 .ev-date{font-weight:900;min-width:84px;font-variant-numeric:tabular-nums}
 .ev-title{font-weight:800;flex:1;overflow-wrap:anywhere}
-.ev-note{font-size:12px;font-weight:600;color:#78614d}
-.ev-left{font-size:12px;font-weight:800;color:#a64b45;white-space:nowrap}
-.ev-empty{color:#78614d;font-size:14px;padding:10px 0}
-.daily-editor input{width:100%;box-sizing:border-box;font:inherit;padding:8px;margin:6px 0 12px;border:1px solid #bca98b;border-radius:6px;background:#fff;color:#3e2723}
+.ev-note{font-size:12px;font-weight:600;color:#5c7390}
+.ev-left{font-size:12px;font-weight:800;color:#c0504d;white-space:nowrap}
+.ev-empty{color:#5c7390;font-size:14px;padding:10px 0}
+.daily-editor input{width:100%;box-sizing:border-box;font:inherit;padding:8px;margin:6px 0 12px;border:1px solid #c9d4e2;border-radius:6px;background:#fff;color:#1a3a5f}
 .big-timer-container.board-timer{margin:0;width:112px;height:112px}
 .board-timer .timer-svg{width:112px;height:112px}
 .board-timer .timer-text-center{font-size:1.45em}
@@ -167,12 +168,12 @@ body{background:#d7c4a3;color:#3e2723}.sidebar-left{width:220px;background:#eee4
 .main-content.two .card{padding:12px}
 .main-content.two .score-val{font-size:40px}
 .control-group{gap:8px}.control-panel{padding:7px;gap:5px}.btn-manage{padding:7px 5px}
-@media(max-width:1000px){.sidebar-left,.sidebar-right{width:150px;padding:10px}.board{grid-template-columns:1fr auto;gap:12px}.board-main{grid-column:1/-1;order:3;border:0;border-top:1px solid #bca98b;padding:10px 0 0}}
+@media(max-width:1000px){.sidebar-left,.sidebar-right{width:150px;padding:10px}.board{grid-template-columns:1fr auto;gap:12px}.board-main{grid-column:1/-1;order:3;border:0;border-top:1px solid #c9d4e2;padding:10px 0 0}}
 @media(max-width:650px){.board{grid-template-columns:1fr}.board-timer{justify-self:start}.main-wrapper{padding:12px}}
 
 /* ===== v3：左右對調、卡片更小、時鐘放大、番茄鐘 ===== */
-.sidebar-right{order:-1;border-left:0;border-right:1px solid #bca98b}
-.sidebar-left{order:2;border-right:0;border-left:1px solid #bca98b}
+.sidebar-right{order:-1;border-left:0;border-right:1px solid #c9d4e2}
+.sidebar-left{order:2;border-right:0;border-left:1px solid #c9d4e2}
 .main-content{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
 .card{padding:6px 6px 7px;border-radius:10px}
 .name{font-size:clamp(13px,1.1vw,16px);margin-bottom:0}
@@ -190,9 +191,9 @@ body{background:#d7c4a3;color:#3e2723}.sidebar-left{width:220px;background:#eee4
 .big-timer-container.board-timer{width:140px;height:140px}
 .board-timer .timer-svg{width:140px;height:140px}
 .board-timer .timer-text-center{font-size:1.8em}
-.pomo-label{position:absolute;left:50%;top:66%;transform:translateX(-50%);font-size:12px;font-weight:900;white-space:nowrap;color:#3e2723}
-.pomo-panel select{width:100%;font:inherit;font-size:.85em;padding:7px 4px;border:1px solid #bca98b;border-radius:6px;background:#fff;color:#3e2723}
-.pomo-info{font-size:12px;color:#78614d;text-align:center}
+.pomo-label{position:absolute;left:50%;top:66%;transform:translateX(-50%);font-size:12px;font-weight:900;white-space:nowrap;color:#1a3a5f}
+.pomo-panel select{width:100%;font:inherit;font-size:.85em;padding:7px 4px;border:1px solid #c9d4e2;border-radius:6px;background:#fff;color:#1a3a5f}
+.pomo-info{font-size:12px;color:#5c7390;text-align:center}
 .pomo-label[hidden]{display:none}
 .sidebar-right{padding:12px 12px 6px}.sidebar-right .heading{font-size:19px;margin-bottom:2px}
 .control-group{gap:6px;padding-bottom:6px}.control-panel{padding:6px!important;gap:4px!important}.btn-manage{padding:6px 4px}
@@ -203,24 +204,35 @@ body{background:#d7c4a3;color:#3e2723}.sidebar-left{width:220px;background:#eee4
 /* ===== v4：第二列放每日一句、今日課表 ===== */
 .board{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"clock sched timer" "main main main";row-gap:12px}
 .board-clock{grid-area:clock}.board-sched{grid-area:sched}.board-timer{grid-area:timer}
-.board-main{grid-area:main;border:0;border-top:1px solid #bca98b;padding:10px 4px 0}
+.board-main{grid-area:main;border:0;border-top:1px solid #c9d4e2;padding:10px 4px 0}
 .daily-en{font-size:clamp(20px,2.1vw,30px);line-height:1.35}.daily-zh{font-size:clamp(15px,1.5vw,21px)}
 .daily-body{max-height:none}
-.board-sched{min-width:0;border-left:1px solid #bca98b;padding:0 0 0 18px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.board-sched{min-width:0;border-left:1px solid #c9d4e2;padding:0 0 0 18px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
 .sched-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
-.sched-title{font-size:13px;font-weight:800;letter-spacing:.5px;color:#78614d}
-.sched-edit{background:none;border:0;color:#78614d;font:inherit;font-size:12px;font-weight:700;cursor:pointer;padding:2px 6px;border-radius:5px}.sched-edit:hover{background:#eee4d4}
+.sched-title{font-size:13px;font-weight:800;letter-spacing:.5px;color:#5c7390}
+.sched-edit{background:none;border:0;color:#5c7390;font:inherit;font-size:12px;font-weight:700;cursor:pointer;padding:2px 6px;border-radius:5px}.sched-edit:hover{background:#e9f0f8}
 .sched-list{list-style:none;margin:0;padding:0;max-height:112px;overflow:auto}
-.sched-list li{display:flex;align-items:baseline;gap:10px;padding:3px 0;border-bottom:1px dotted #bca98b;font-variant-numeric:tabular-nums}
+.sched-list li{display:flex;align-items:baseline;gap:10px;padding:3px 0;border-bottom:1px dotted #c9d4e2;font-variant-numeric:tabular-nums}
 .sched-list .st{font-weight:900;font-size:15px;min-width:106px}
 .sched-list .nm{flex:1;font-weight:700;font-size:14px;min-width:0;overflow-wrap:anywhere}
-.sched-list .cd{font-size:12px;font-weight:800;color:#78614d;white-space:nowrap}
-.sched-list li.now{background:#e3ecd9;border-radius:6px;padding-inline:6px}.sched-list li.now .cd{color:#3d5837}
-.sched-list li.next .cd{color:#a64b45}
+.sched-list .cd{font-size:12px;font-weight:800;color:#5c7390;white-space:nowrap}
+.sched-list li.now{background:#d9f1ea;border-radius:6px;padding-inline:6px}.sched-list li.now .cd{color:#176b55}
+.sched-list li.next .cd{color:#c0504d}
 .sched-list li.done{opacity:.45}
-.sched-empty{color:#78614d;font-size:15px;padding:6px 0}
-@media(max-width:1000px){.board{grid-template-areas:"clock timer" "sched sched" "main main"}.board-sched{border-left:0;border-top:1px solid #bca98b;padding:10px 0 0}}
+.sched-empty{color:#5c7390;font-size:15px;padding:6px 0}
+@media(max-width:1000px){.board{grid-template-areas:"clock timer" "sched sched" "main main"}.board-sched{border-left:0;border-top:1px solid #c9d4e2;padding:10px 0 0}}
 .sidebar-right .control-group{gap:4px}.sidebar-right .btn-manage{padding:5px 4px;font-size:.82em}.sidebar-right .subheading{margin:0}
+
+/* ===== v5：國際雙語班風格 ===== */
+.zh-sub{display:block;font-size:.55em;font-weight:700;letter-spacing:.14em;color:#d35400;margin-top:1px}
+#class-title .zh-sub{display:inline;margin-left:10px;font-size:.62em}
+.sidebar-left .heading,.sidebar-right .heading{border-bottom:3px solid #d35400;padding-bottom:6px;margin-bottom:8px;width:fit-content}
+.toolbar{padding:2px 0 8px}.toolbar .heading{font-size:22px;font-weight:900}
+.tab.active{border-bottom-color:#d35400}
+.sched-list li.next .cd{color:#d35400}
+.btn-manage.active{background:#1a3a5f}
+.card{border-top:3px solid #1a3a5f}.card.picked{border-top-color:#d35400}
+.sched-list .st{min-width:100px}.sched-list .cd{font-size:11.5px}
 #bg-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .sidebar-left,.main-wrapper,.sidebar-right{position:relative;z-index:1}
 @media print{#bg-canvas{display:none}}
@@ -229,8 +241,8 @@ body{background:#d7c4a3;color:#3e2723}.sidebar-left{width:220px;background:#eee4
 <body>
 <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
-  <aside class="sidebar-left"><div class="heading">ICS Classroom</div>
-    <div class="subheading">LEADERBOARD 排行榜</div><section class="rank-section" id="rank-list"></section>
+  <aside class="sidebar-left"><div class="heading">ICS Classroom<small class="zh-sub">班級積分</small></div>
+    <div class="subheading">LEADERBOARD · 排行榜</div><section class="rank-section" id="rank-list"></section>
     <div id="total-amount" style="padding: 8px; background: var(--retro-brown); color: white; border-radius: 6px; text-align: center; font-weight: 900;">🍎 0</div>
   </aside>
 
@@ -249,7 +261,7 @@ body{background:#d7c4a3;color:#3e2723}.sidebar-left{width:220px;background:#eee4
         </div>
       </div>
       <div class="board-sched" id="sched">
-        <div class="sched-head"><span class="sched-title">今日課表</span><button class="sched-edit" onclick="openSched()" title="編輯課表">編輯</button></div>
+        <div class="sched-head"><span class="sched-title">Today’s Schedule 今日課表</span><button class="sched-edit" onclick="openSched()" title="編輯課表">Edit 編輯</button></div>
         <ul id="sched-list" class="sched-list"></ul>
       </div>
       <div class="board-timer big-timer-container">
@@ -262,12 +274,12 @@ body{background:#d7c4a3;color:#3e2723}.sidebar-left{width:220px;background:#eee4
       </div>
       <div class="board-main">
         <div class="board-tabs">
-          <button id="tab-daily" class="tab active" onclick="switchBoard('daily')">每日一句</button>
-          <button id="tab-events" class="tab" onclick="switchBoard('events')">近日活動</button>
+          <button id="tab-daily" class="tab active" onclick="switchBoard('daily')">Sentence of the Day 每日一句</button>
+          <button id="tab-events" class="tab" onclick="switchBoard('events')">Upcoming 近日活動</button>
         </div>
         <section class="daily" id="daily-panel">
           <div class="daily-body"><div id="daily-en" class="daily-en"></div><div id="daily-zh" class="daily-zh"></div></div>
-          <div class="daily-foot"><div id="daily-note" class="daily-note"></div><div class="daily-actions"><a href="https://store.liveabc.com/" target="_blank" rel="noopener noreferrer">LiveABC ↗</a><button id="daily-refresh" onclick="refreshDaily(true)">↻ 更新句子</button><button onclick="editDaily()">編輯</button><button onclick="speakDaily()">朗讀</button><button onclick="toggleDailyChinese()" id="daily-translate">隱藏中文</button></div></div>
+          <div class="daily-foot"><div id="daily-note" class="daily-note"></div><div class="daily-actions"><a href="https://store.liveabc.com/" target="_blank" rel="noopener noreferrer">LiveABC ↗</a><button id="daily-refresh" onclick="refreshDaily(true)">↻ Refresh 更新</button><button onclick="editDaily()">編輯</button><button onclick="speakDaily()">Listen 朗讀</button><button onclick="toggleDailyChinese()" id="daily-translate">Hide 中文</button></div></div>
         </section>
         <section class="events" id="events-panel" hidden>
           <ul class="ev-list" id="events-list"></ul>
@@ -279,9 +291,9 @@ body{background:#d7c4a3;color:#3e2723}.sidebar-left{width:220px;background:#eee4
   </div>
 
   <aside class="sidebar-right">
-    <div class="heading">課堂控制</div>
+    <div class="heading">Class Controls<small class="zh-sub">課堂控制</small></div>
     <div class="control-group">
-        <div class="control-panel"><button class="btn-manage" onclick="fullScreen()">⛶ 全螢幕</button></div>
+        <div class="control-panel"><button class="btn-manage" onclick="fullScreen()">⛶ Fullscreen 全螢幕</button></div>
         <div class="control-panel" style="background:rgba(0,0,0,0.1)">
             <div style="display:flex; gap:3px;">
                 <button id="timer-start" class="btn-manage" style="background:var(--plus-green); color:white;" onclick="toggleTimer()">GO</button>
@@ -293,30 +305,30 @@ body{background:#d7c4a3;color:#3e2723}.sidebar-left{width:220px;background:#eee4
             </div>
         </div>
         
-        <div class="control-panel"><div class="subheading">快捷計時</div><div style="display:flex;gap:4px"> <button class="btn-manage" onclick="preset(60)">1m</button><button class="btn-manage" onclick="preset(180)">3m</button><button class="btn-manage" onclick="preset(300)">5m</button></div></div><div class="control-panel"><button class="btn-manage" onclick="undoScore()">↶ 撤銷上次計分</button><button class="btn-manage" onclick="pickStudent()">🎲 隨機抽人</button><button class="btn-manage" onclick="allPlus()">全班 +1</button><button class="btn-manage" id="mute" onclick="toggleMute()">🔊 音效開啟</button><button class="btn-manage" id="bg-toggle" onclick="toggleBg()">🌊 背景動畫 開</button></div><button class="btn-manage" style="color:red; font-size:0.75em; padding:4px;" onclick="resetScores()">全班積分歸零</button>
+        <div class="control-panel"><div class="subheading">Quick Timer 快捷計時</div><div style="display:flex;gap:4px"> <button class="btn-manage" onclick="preset(60)">1m</button><button class="btn-manage" onclick="preset(180)">3m</button><button class="btn-manage" onclick="preset(300)">5m</button></div></div><div class="control-panel"><button class="btn-manage" onclick="undoScore()">↶ Undo 撤銷</button><button class="btn-manage" onclick="pickStudent()">🎲 Pick Student 抽人</button><button class="btn-manage" onclick="allPlus()">Whole Class +1 全班</button><button class="btn-manage" id="mute" onclick="toggleMute()">🔊 Sound 音效 On</button><button class="btn-manage" id="bg-toggle" onclick="toggleBg()">🌊 Background 背景 On</button></div><button class="btn-manage" style="color:red; font-size:0.75em; padding:4px;" onclick="resetScores()">Reset Scores 歸零</button>
 
         <div class="control-panel">
-          <button class="btn-manage" onclick="addNewStudent()">➕ 新增學生</button>
+          <button class="btn-manage" onclick="addNewStudent()">➕ Add Student</button>
           <div style="display:flex; gap:3px;">
-              <button class="btn-manage" onclick="exportData()" style="font-size:0.7em">💾 備份</button>
-              <button class="btn-manage" onclick="importData()" style="font-size:0.7em">📂 還原</button>
+              <button class="btn-manage" onclick="exportData()" style="font-size:0.7em">💾 Backup</button>
+              <button class="btn-manage" onclick="importData()" style="font-size:0.7em">📂 Restore</button>
           </div>
         </div>
 
         <div class="control-panel pomo-panel">
-          <div class="subheading">🍅 番茄鐘</div>
+          <div class="subheading">🍅 Focus Timer 番茄鐘</div>
           <select id="pomo-preset" aria-label="番茄鐘時間">
-            <option value="25,5">專注 25 ／ 休息 5</option>
-            <option value="15,3">專注 15 ／ 休息 3</option>
-            <option value="40,10">專注 40 ／ 休息 10</option>
-            <option value="50,10">專注 50 ／ 休息 10</option>
-            <option value="1,1">測試 1 ／ 1</option>
+            <option value="25,5">Focus 25 / Break 5</option>
+            <option value="15,3">Focus 15 / Break 3</option>
+            <option value="40,10">Focus 40 / Break 10</option>
+            <option value="50,10">Focus 50 / Break 10</option>
+            <option value="1,1">Test 1 / 1</option>
           </select>
           <div style="display:flex; gap:3px;">
-            <button id="pomo-btn" class="btn-manage" style="background:var(--minus-red);color:white" onclick="togglePomo()">🍅 開始</button>
+            <button id="pomo-btn" class="btn-manage" style="background:var(--minus-red);color:white" onclick="togglePomo()">🍅 Start</button>
             <button class="btn-manage" onclick="skipPomo()" title="跳到下一階段">⏭</button>
           </div>
-          <div id="pomo-info" class="pomo-info">每 4 輪長休息</div>
+          <div id="pomo-info" class="pomo-info">Long break every 4 rounds</div>
         </div>
 
         <div class="control-panel">
@@ -328,8 +340,8 @@ body{background:#d7c4a3;color:#3e2723}.sidebar-left{width:220px;background:#eee4
 
         <div class="control-panel">
             <div style="display:flex; gap:3px;">
-                <button id="cls-Chinese" class="btn-manage" onclick="switchClass('Chinese')">中文</button>
-                <button id="cls-ICS" class="btn-manage active" onclick="switchClass('ICS')">英文</button>
+                <button id="cls-Chinese" class="btn-manage" onclick="switchClass('Chinese')">中文 CH</button>
+                <button id="cls-ICS" class="btn-manage active" onclick="switchClass('ICS')">EN 英文</button>
             </div>
         </div>
     </div>
@@ -347,7 +359,7 @@ body{background:#d7c4a3;color:#3e2723}.sidebar-left{width:220px;background:#eee4
     // 音效環境優化
     let audioCtx = null, muted=false, picked=-1, history=[], toastId;
     function notify(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(toastId);toastId=setTimeout(()=>t.style.display='none',2500);}
-    function toggleMute(){muted=!muted;document.getElementById('mute').textContent=muted?'🔇 音效關閉':'🔊 音效開啟';}
+    function toggleMute(){muted=!muted;document.getElementById('mute').textContent=muted?'🔇 Sound 音效 Off':'🔊 Sound 音效 On';}
     function fullScreen(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>notify('無法切換全螢幕'));}
     function preset(s){resetTimer();addTime(s);}
     function remember(){history.push({cls:currentClass,data:JSON.stringify(studentsData[currentClass])});if(history.length>50)history.shift();}
@@ -434,7 +446,7 @@ body{background:#d7c4a3;color:#3e2723}.sidebar-left{width:220px;background:#eee4
       const grid = document.getElementById('student-grid');
       grid.innerHTML = '';
       grid.classList.toggle('two',studentsData[currentClass].length<=2);
-      document.getElementById('class-title').textContent=currentClass==='ICS'?'英文班 ICS':'中文班';
+      document.getElementById('class-title').innerHTML=currentClass==='ICS'?'ICS International Class <small class="zh-sub">國際雙語班</small>':'Chinese Class <small class="zh-sub">中文班</small>';
 
       studentsData[currentClass].forEach((s, i) => {
         const val = currentMode === 'apple' ? s.apples : s.money;
@@ -512,13 +524,13 @@ const pomo={on:false,phase:'focus',round:1,focus:25,brk:5};
 function pomoTotal(){return pomo.phase==='focus'?pomo.focus*60:pomo.phase==='break'?pomo.brk*60:pomo.brk*180;}
 function pomoShow(){
   const lab=document.getElementById('pomo-label'),info=document.getElementById('pomo-info'),btn=document.getElementById('pomo-btn'),bar=document.getElementById('timer-bar');
-  lab.hidden=!pomo.on;btn.textContent=pomo.on?'■ 停止':'🍅 開始';
+  lab.hidden=!pomo.on;btn.textContent=pomo.on?'■ Stop':'🍅 Start';
   bar.style.stroke=pomo.on&&pomo.phase!=='focus'?'#5b8aa6':'';
   if(pomo.on){
-    const name=pomo.phase==='focus'?'專注':pomo.phase==='break'?'休息':'長休息';
+    const name=pomo.phase==='focus'?'Focus 專注':pomo.phase==='break'?'Break 休息':'Long Break 長休息';
     lab.textContent='🍅 '+name+' · '+pomo.round+'/4';
-    info.textContent=pomo.phase==='focus'?'第 '+pomo.round+' 輪專注中':'休息一下，放鬆眼睛';
-  }else info.textContent='每 4 輪長休息';
+    info.textContent=pomo.phase==='focus'?'Round '+pomo.round+' · 第 '+pomo.round+' 輪專注中':'Take a breath · 休息一下';
+  }else info.textContent='Long break every 4 rounds';
 }
 function pomoRun(){
   clearInterval(timerId);timerId=null;
@@ -551,9 +563,9 @@ function skipPomo(){if(pomo.on)nextPomo();else notify('請先開始番茄鐘');}
 const SCHED_KEY='ICS_SCHEDULE_V1',DAYS=['SUN','MON','TUE','WED','THU','FRI','SAT'];
 const SCHED_DEFAULT=`MON 17:00-18:00
 TUE 18:00-19:00
-WED 13:30-14:30 Hom 田園課
-WED 15:30-16:30 Hom 田園課
-WED 16:30-17:30 日文課
+WED 13:30-14:30 Hom 田園課 (Gardening)
+WED 15:30-16:30 Hom 田園課 (Gardening)
+WED 16:30-17:30 日文課 (Japanese)
 THU 18:00-19:00
 FRI 15:30-17:00`;
 let schedText=SCHED_DEFAULT;try{schedText=localStorage.getItem(SCHED_KEY)||SCHED_DEFAULT;}catch(e){}
@@ -571,13 +583,13 @@ function renderSched(){
   const ul=document.getElementById('sched-list');if(!ul)return;
   const now=new Date(),nowS=now.getHours()*3600+now.getMinutes()*60+now.getSeconds();
   const list=parseSched(schedText).filter(x=>x.d===now.getDay());
-  if(!list.length){ul.innerHTML='<li class="sched-empty" style="border:0">今天沒有課 🎉</li>';return;}
+  if(!list.length){ul.innerHTML='<li class="sched-empty" style="border:0">No classes today 今天沒有課 🎉</li>';return;}
   let nextMarked=false;
   ul.innerHTML=list.map(x=>{
     let cls='',cd='';
-    if(nowS>=x.e*60){cls='done';cd='已結束';}
-    else if(nowS>=x.s*60){cls='now';cd='上課中 剩 '+fmtCd(x.e*60-nowS);}
-    else{cd='還有 '+fmtCd(x.s*60-nowS);if(!nextMarked){cls='next';nextMarked=true;}}
+    if(nowS>=x.e*60){cls='done';cd='Done 已結束';}
+    else if(nowS>=x.s*60){cls='now';cd='In class 上課中 · '+fmtCd(x.e*60-nowS)+' left';}
+    else{cd='Starts in 還有 '+fmtCd(x.s*60-nowS);if(!nextMarked){cls='next';nextMarked=true;}}
     return `<li class="${cls}"><span class="st">${x.st}</span><span class="nm">${safe(x.name)}</span><span class="cd">${cd}</span></li>`;
   }).join('');
 }
@@ -603,7 +615,7 @@ function renderDaily(){
  document.getElementById('daily-en').textContent=daily.en||'尚未取得 LiveABC 每日一句';
  document.getElementById('daily-zh').textContent=daily.zh;
  document.getElementById('daily-zh').hidden=!dailyChinese;
- document.getElementById('daily-translate').textContent=dailyChinese?'隱藏中文':'顯示中文';
+ document.getElementById('daily-translate').textContent=dailyChinese?'Hide 中文':'Show 中文';
  let src='';
  if(daily.en){
   src=daily.source==='auto'?'來源：LiveABC'+(daily.publish?' · 發布 '+daily.publish:'')+' · 取得 '+(daily.fetched||daily.date):'手動收錄（已釘選，按「更新句子」可改回官網）· '+daily.date;
@@ -662,7 +674,7 @@ const BG_KEY='ICS_BG_ANIM';
 let bgOn=true,bgRaf=0,bgLast=0;
 try{const v=localStorage.getItem(BG_KEY);bgOn=v===null?!matchMedia('(prefers-reduced-motion: reduce)').matches:v==='1';}catch(e){}
 const bgCv=document.getElementById('bg-canvas'),bgCx=bgCv.getContext('2d');
-const BG_COLORS=['120,95,70','84,112,75','166,120,69'];
+const BG_COLORS=['26,58,95','31,138,112','211,84,0'];
 const BG_LINES=Array.from({length:16},(_,i)=>({y:.1+.8*i/15,a1:24+i*2.2,f1:.0016+i*.00005,s1:.00018+i*.00001,a2:12+i*1,f2:.0036-i*.00004,s2:-.00022-i*.00001,p:i*.7,rgb:BG_COLORS[i%3],al:.17+.11*Math.abs(Math.sin(i*1.3))}));
 function bgResize(){bgCv.width=innerWidth;bgCv.height=innerHeight;}
 function bgDraw(t){
@@ -679,7 +691,7 @@ function bgDraw(t){
 function bgFrame(ts){bgRaf=requestAnimationFrame(bgFrame);if(ts-bgLast<33)return;bgLast=ts;bgDraw(ts);}
 function bgStart(){if(!bgRaf&&bgOn&&!document.hidden)bgRaf=requestAnimationFrame(bgFrame);}
 function bgStop(){cancelAnimationFrame(bgRaf);bgRaf=0;}
-function applyBg(){document.getElementById('bg-toggle').textContent=bgOn?'🌊 背景動畫 開':'🌊 背景動畫 關';bgStop();if(bgOn)bgStart();else bgCx.clearRect(0,0,bgCv.width,bgCv.height);}
+function applyBg(){document.getElementById('bg-toggle').textContent=bgOn?'🌊 Background 背景 On':'🌊 Background 背景 Off';bgStop();if(bgOn)bgStart();else bgCx.clearRect(0,0,bgCv.width,bgCv.height);}
 function toggleBg(){bgOn=!bgOn;try{localStorage.setItem(BG_KEY,bgOn?'1':'0');}catch(e){}applyBg();}
 addEventListener('resize',bgResize);
 document.addEventListener('visibilitychange',()=>document.hidden?bgStop():bgStart());
